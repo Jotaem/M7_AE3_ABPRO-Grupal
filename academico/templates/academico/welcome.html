@@ -1,0 +1,43 @@
+{% extends 'academico/base.html' %}
+
+{% block title %}Bienvenido a Educa Plus{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mt-4">Bienvenido a Educa Plus</h1>
+    <p>Tu plataforma para la gestión académica.</p>
+
+    <div class="row">
+        <div class="col-md-4">
+            <h2>Cursos</h2>
+            <ul class="list-group">
+                {% for curso in cursos %}
+                    <li class="list-group-item"><a href="{% url 'academico:curso_detail' curso.pk %}">{{ curso.nombre }}</a></li>
+                {% empty %}
+                    <li class="list-group-item">No hay cursos disponibles.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h2>Profesores</h2>
+            <ul class="list-group">
+                {% for profesor in profesores %}
+                    <li class="list-group-item"><a href="{% url 'academico:profesor_detail' profesor.pk %}">{{ profesor.nombre }} {{ profesor.apellido }}</a></li>
+                {% empty %}
+                    <li class="list-group-item">No hay profesores registrados.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-md-4">
+            <h2>Estudiantes</h2>
+            <ul class="list-group">
+                {% for estudiante in estudiantes %}
+                    <li class="list-group-item"><a href="{% url 'academico:estudiante_detail' estudiante.pk %}">{{ estudiante.nombre }} {{ estudiante.apellido }}</a></li>
+                {% empty %}
+                    <li class="list-group-item">No hay estudiantes registrados.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
