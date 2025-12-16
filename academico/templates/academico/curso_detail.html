@@ -1,21 +1,44 @@
 {% extends "academico/base.html" %}
 
 {% block title %}Detalle de {{ curso.nombre }}{% endblock %}
-
+ 
 {% block content %}
-    <h1>{{ curso.nombre }}</h1>
-    <p><strong>Descripción:</strong> {{ curso.descripcion }}</p>
-    <p><strong>Profesor:</strong> <a href="{% url 'academico:profesor_detail' curso.profesor.pk %}">{{ curso.profesor.nombre }}</a></p>
-
-    <h2>Estudiantes inscritos:</h2>
-    <ul>
-        {% for inscripcion in curso.inscripcion_set.all %}
-            <li>
-                <a href="{% url 'academico:estudiante_detail' inscripcion.estudiante.pk %}">{{ inscripcion.estudiante.nombre }}</a> 
-                (Estado: {{ inscripcion.get_estado_display }}, Nota: {{ inscripcion.nota_final|default:"N/A" }})
-            </li>
-        {% empty %}
-            <li>No hay estudiantes inscritos en este curso.</li>
-        {% endfor %}
-    </ul>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Detalles del Curso -->
+            <article>
+                <header class="mb-4">
+                    <h1 class="fw-bolder mb-1">{{ curso.nombre }}</h1>
+                    <div class="text-muted fst-italic mb-2">Impartido por <a href="{% url 'academico:profesor_detail' curso.profesor.pk %}">{{ curso.profesor.nombre }} {{ curso.profesor.apellido }}</a></div>
+                </header>
+                <section class="mb-5">
+                    <p class="fs-5">{{ curso.descripcion }}</p>
+                </section>
+            </article>
+        </div>
+        <div class="col-lg-4">
+            <!-- Lista de Estudiantes -->
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">Estudiantes Inscritos</div>
+                <div class="card-body">
+                    {% with curso.inscripcion_set.all as inscripciones %}
+                        {% if inscripciones %}
+                            <ul class="list-group list-group-flush">
+                                {% for inscripcion in inscripciones %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <a href="{% url 'academico:estudiante_detail' inscripcion.estudiante.pk %}">{{ inscripcion.estudiante.nombre }} {{ inscripcion.estudiante.apellido }}</a>
+                                        <span class="badge bg-primary rounded-pill">{{ inscripcion.get_estado_display }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted">Aún no hay estudiantes inscritos.</p>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

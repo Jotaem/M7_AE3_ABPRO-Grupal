@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .models import Profesor, Curso, Estudiante, Perfil, Inscripcion
+from django.db.models import Count
 from django.views.generic import ListView, DetailView
 
 
@@ -29,6 +30,14 @@ class CursoListView(ListView):
     template_name = 'academico/curso_list.html'
     context_object_name = 'cursos'
 
+    def get_queryset(self):
+        """
+        Optimiza la consulta para evitar problemas N+1.
+        - `select_related` para la relación ForeignKey con Profesor.
+        - `annotate` para contar el número de estudiantes inscritos en cada curso.
+        """
+        return Curso.objects.select_related('profesor').annotate(num_estudiantes=Count('estudiantes'))
+
 class CursoDetailView(DetailView):
     model = Curso
     template_name = 'academico/curso_detail.html'
@@ -43,4 +52,3 @@ class EstudianteDetailView(DetailView):
     model = Estudiante
     template_name = 'academico/estudiante_detail.html'
     context_object_name = 'estudiante'
-
